@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NCU Information Security Center</title>
+  <style>
+    :root {
+      --primary: #1f3f68;
+      --primary-light: #eaf2fb;
+      --accent: #2f80ed;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --background: #f8fafc;
+      --card: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+      background: var(--background);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    header {
+      background: rgba(255, 255, 255, 0.92);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(12px);
+    }
+
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-placeholder {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: white;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 14px;
+      flex: 0 0 auto;
+    }
+
+    .brand-title {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--primary);
+    }
+
+    .brand-subtitle {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 15px;
+      color: #374151;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .hero {
+      padding: 72px 0 56px;
+      background:
+        radial-gradient(circle at top right, rgba(47, 128, 237, 0.16), transparent 34%),
+        linear-gradient(180deg, #ffffff, var(--background));
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--accent);
+      background: var(--primary-light);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(34px, 5vw, 56px);
+      line-height: 1.15;
+      color: var(--primary);
+      margin-bottom: 20px;
+      letter-spacing: 0.02em;
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: #4b5563;
+      max-width: 680px;
+    }
+
+    .hero-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 20px 50px rgba(31, 63, 104, 0.08);
+    }
+
+    .hero-card h2 {
+      font-size: 20px;
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+
+    .hero-card p {
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    section {
+      padding: 56px 0;
+    }
+
+    .section-header {
+      margin-bottom: 28px;
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .section-title {
+      font-size: 28px;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .grid {
+      display: grid;
+      gap: 20px;
+    }
+
+    .teacher-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 10px 30px rgba(31, 63, 104, 0.05);
+    }
+
+
+    .teacher-photo {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 14px;
+      margin-bottom: 18px;
+      background: var(--primary-light);
+      display: block;
+    }
+
+    .teacher-name {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .teacher-field {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+
+    .info-list {
+      display: grid;
+      gap: 8px;
+      font-size: 15px;
+    }
+
+    .info-list span {
+      color: var(--muted);
+      margin-right: 6px;
+    }
+
+    .info-list a {
+      color: var(--accent);
+    }
+
+    .board {
+      display: grid;
+      gap: 14px;
+    }
+
+    .board-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .date {
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+
+    .board-title {
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .board-text {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .project-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .project-card h3 {
+      color: var(--primary);
+      font-size: 19px;
+      margin-bottom: 8px;
+    }
+
+    .project-meta {
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .project-card p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .contact {
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .contact-card {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      background: var(--primary);
+      color: white;
+      border-radius: 24px;
+      padding: 32px;
+    }
+
+    .contact-card h2 {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    .contact-card p {
+      color: rgba(255, 255, 255, 0.76);
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 12px;
+      font-size: 16px;
+    }
+
+    .contact-list span {
+      color: rgba(255, 255, 255, 0.62);
+      display: inline-block;
+      min-width: 72px;
+    }
+
+    footer {
+      padding: 28px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    @media (max-width: 860px) {
+      .nav {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 16px 0;
+      }
+
+      .nav-links {
+        width: 100%;
+        overflow-x: auto;
+        padding-bottom: 4px;
+      }
+
+      .hero-grid,
+      .contact-card {
+        grid-template-columns: 1fr;
+      }
+
+      .teacher-grid,
+      .project-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .board-item {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="回到首頁">
+        <div class="logo-placeholder">ISC</div>
+        <div>
+          <div class="brand-title">NCU Information Security Center</div>
+          <div class="brand-subtitle">國立中央大學資安中心</div>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="主要導覽">
+        <a href="#teachers">中心成員</a>
+        <a href="#announcements">中心公告</a>
+        <a href="#contact">聯絡資訊</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1>NCU Information Security Center</h1>
+          <p>
+            整合資訊工程學系資安相關師資與專業資源，推動資訊安全教育、研究交流與校園資安合作。
+          </p>
+        </div>
+
+        <aside class="hero-card">
+          <h2>中心介紹</h2>
+          <p>
+            中心聚焦網路與系統安全、AI 與資料安全、通訊與雲端安全等主題，連結教師專長、課程與研究資源，作為校內外資安合作窗口。
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="teachers">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">中心成員</h2>
+            <p class="section-desc">中心相關成員、聯絡方式與實驗室網站。</p>
+          </div>
+        </div>
+
+        <div class="grid teacher-grid">
+          <article class="card">
+            <img class="teacher-photo" src="孫敏德.jpg" alt="孫敏德" onerror="this.style.display='none'" />
+            <h3 class="teacher-name">孫敏德 教授</h3>
+            <p class="teacher-field">中心主任｜研究方向：深度學習應用、自駕車、智慧交通與智慧運動、網路安全、流量分析與安全路由、行動計算、5G/6G、物聯網</p>
+            <div class="info-list">
+              <p><span>電話</span>分機 35213</p>
+              <p><span>Email</span><a href="mailto:msun@csie.ncu.edu.tw">msun@csie.ncu.edu.tw</a></p>
+              <p><a href="https://wasn.csie.ncu.edu.tw/index.php/advisor" target="_blank" rel="noopener">相關連結</a></p>
+            </div>
+          </article>
+
+          <article class="card">
+            <img class="teacher-photo" src="莊淑閔.jpg" alt="莊淑閔" onerror="this.style.display='none'" />
+            <h3 class="teacher-name">莊淑閔 兼任講師</h3>
+            <p class="teacher-field">中心秘書｜研究方向：5G / B5G mobile communication and 5G security、Cloud native 5GC Core Network、Satellite communication and cybersecurity</p>
+            <div class="info-list">
+              <p><span>Email</span><a href="mailto:shumin.chuang@gmail.com">shumin.chuang@gmail.com</a></p>
+            </div>
+          </article>
+
+          <article class="card">
+            <img class="teacher-photo" src="吳曉光.jpg" alt="吳曉光" onerror="this.style.display='none'" />
+            <h3 class="teacher-name">吳曉光 教授</h3>
+            <p class="teacher-field">研究方向：5G 多媒體網路、人工智慧、嵌入式系統、VR 科技</p>
+            <div class="info-list">
+              <p><span>電話</span>分機 35304</p>
+              <p><span>Email</span><a href="mailto:hsiao@csie.ncu.edu.tw">hsiao@csie.ncu.edu.tw</a></p>
+              <p><a href="https://wmlab.csie.ncu.edu.tw/" target="_blank" rel="noopener">相關連結</a></p>
+            </div>
+          </article>
+
+          <article class="card">
+            <img class="teacher-photo" src="許富皓.jpg" alt="許富皓" onerror="this.style.display='none'" />
+            <h3 class="teacher-name">許富皓 教授</h3>
+            <p class="teacher-field">研究方向：系統安全、電腦及網路安全、作業系統、行動裝置與無線裝置安全、車輛安全</p>
+            <div class="info-list">
+              <p><span>電話</span>分機 35301</p>
+              <p><span>Email</span><a href="mailto:hsufh@csie.ncu.edu.tw">hsufh@csie.ncu.edu.tw</a></p>
+              <p><a href="http://www.csie.ncu.edu.tw/~hsufh/" target="_blank" rel="noopener">相關連結</a></p>
+            </div>
+          </article>
+
+          <article class="card">
+            <img class="teacher-photo" src="王尉任.jpg" alt="王尉任" onerror="this.style.display='none'" />
+            <h3 class="teacher-name">王尉任 教授</h3>
+            <p class="teacher-field">研究方向：分散式程式語言、雲端運算、虛擬機器、容錯計算</p>
+            <div class="info-list">
+              <p><span>電話</span>分機 35205</p>
+              <p><span>Email</span><a href="mailto:wjwang@csie.ncu.edu.tw">wjwang@csie.ncu.edu.tw</a></p>
+              <p><a href="http://www.csie.ncu.edu.tw/~wjwang/" target="_blank" rel="noopener">相關連結</a></p>
+            </div>
+          </article>
+
+          <article class="card">
+            <img class="teacher-photo" src="陳弘軒.jpg" alt="陳弘軒" onerror="this.style.display='none'" />
+            <h3 class="teacher-name">陳弘軒 副教授</h3>
+            <p class="teacher-field">研究方向：深度學習、機器學習、資料科學</p>
+            <div class="info-list">
+              <p><span>電話</span>分機 35216</p>
+              <p><span>Email</span><a href="mailto:hhchen@ncu.edu.tw">hhchen@ncu.edu.tw</a></p>
+              <p><a href="https://in.ncu.edu.tw/~hhchen/" target="_blank" rel="noopener">相關連結</a></p>
+            </div>
+          </article>
+
+          <article class="card">
+            <img class="teacher-photo" src="林家瑜.jpg" alt="林家瑜" onerror="this.style.display='none'" />
+            <h3 class="teacher-name">林家瑜 副教授</h3>
+            <p class="teacher-field">研究方向：人工智慧、串流資料分析、雲端運算、智慧製造</p>
+            <div class="info-list">
+              <p><span>電話</span>分機 35204</p>
+              <p><span>Email</span><a href="mailto:sallylin0121@ncu.edu.tw">sallylin0121@ncu.edu.tw</a></p>
+              <p><a href="https://sites.google.com/view/sallylin/home" target="_blank" rel="noopener">相關連結</a></p>
+            </div>
+          </article>
+
+          <article class="card">
+            <img class="teacher-photo" src="楊晧琮.jpg" alt="楊晧琮" onerror="this.onerror=null; this.src='楊皓琮.jpg'; this.onerror=function(){this.style.display='none'}" />
+            <h3 class="teacher-name">楊晧琮 助理教授</h3>
+            <p class="teacher-field">研究方向：可解釋性 AI、資料隱私、代理人自動化系統、圖論與排程問題、演算法設計</p>
+            <div class="info-list">
+              <p><span>電話</span>分機 35336</p>
+              <p><span>Email</span><a href="mailto:htyang@g.ncu.edu.tw">htyang@g.ncu.edu.tw</a></p>
+              <p><a href="https://sites.google.com/stonybrook.edu/haotyang/%E4%B8%AD%E6%96%87" target="_blank" rel="noopener">相關連結</a></p>
+            </div>
+          </article>
+
+          <article class="card">
+            <img class="teacher-photo" src="韓伯維.jpg" alt="韓伯維" onerror="this.style.display='none'" />
+            <h3 class="teacher-name">韓伯維 助理教授</h3>
+            <p class="teacher-field">研究方向：演化式計算、機器學習、資訊安全</p>
+            <div class="info-list">
+              <p><span>電話</span>分機 35207</p>
+              <p><span>Email</span><a href="mailto:harnpowei@ncu.edu.tw">harnpowei@ncu.edu.tw</a></p>
+              <p><a href="https://poweiharn.github.io/" target="_blank" rel="noopener">相關連結</a></p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="announcements">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">中心公告</h2>
+          </div>
+        </div>
+
+        <div class="board">
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div class="container">
+        <div class="contact-card">
+          <div>
+            <h2>聯絡資訊</h2>
+          </div>
+
+          <div class="contact-list">
+            <p><span>聯絡人</span>孫敏德 教授</p>
+            <p><span>分機</span>35213</p>
+            <p><span>辦公室</span>E6-B213</p>
+            <p><span>Email</span><a href="mailto:msun@csie.ncu.edu.tw">msun@csie.ncu.edu.tw</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Copyright © 2026 NCU Information Security Center. All rights reserved.
+    </div>
+  </footer>
+</body>
+</html>
